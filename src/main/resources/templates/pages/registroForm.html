@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio</title>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+
+</head>
+<body>
+
+<!--NAVBAR-->
+
+<nav class="bg-neutral-primary w-full border-b border-default">
+    <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+        <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
+            <img th:src="@{/images/hospital-logo.png}" class="h-7" alt="Libro Logo"/>
+            <span class="self-center text-xl text-heading font-semibold whitespace-nowrap">Hospital Online</span>
+        </a>
+        <button data-collapse-toggle="navbar-default" type="button"
+                class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary"
+                aria-controls="navbar-default" aria-expanded="false">
+            <span class="sr-only">Open main menu</span>
+            <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                 fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"/>
+            </svg>
+        </button>
+        <div class="hidden w-full md:block md:w-auto" id="navbar-default">
+            <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-default rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary">
+                <li>
+                    <a th:href="@{/inicio}"
+                       class="block py-2 px-3 text-heading bg-brand rounded md:bg-transparent md:text-fg-brand md:p-0"
+                       aria-current="page">Inicio</a>
+                </li>
+                <li>
+                    <a href="#"
+                       class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Sobre
+                        nosotros</a>
+                </li>
+                <li>
+                    <a th:href="@{/historialClinico/registroClinica}"
+                       class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Registro</a>
+                </li>
+                <li>
+                    <a th:href="@{/historialClinico}"
+                       class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Historia
+                        clínica</a>
+                </li>
+                <li>
+                    <a href="#"
+                       class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Iniciar
+                        Sesión</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- FORMULARIO DE HISTORIAL CLÍNICO -->
+<div class="p-5">
+    <form action="/historialClinico/enviarHistorial" method="post" th:object="${historialClinico}"
+          class="max-w-4xl mx-auto">
+        <!-- FECHA Y HORA EN UNA MISMA FILA -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <!-- Fecha de elaboración -->
+            <div class="relative z-0 w-full group">
+                <input type="date" th:field="*{fecha_elaboracion}" name="fecha_elaboracion" id="fecha_elaboracion"
+                       class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+                       placeholder=" " required/>
+                <label for="fecha_elaboracion"
+                       class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Fecha
+                    de elaboración</label>
+                <span th:if="${#fields.hasErrors('fecha_elaboracion')}" th:errors="*{fecha_elaboracion}"
+                      class="text-red-500 text-xs mt-1">Error en fecha</span>
+            </div>
+
+            <!-- Hora de elaboración -->
+            <div class="relative z-0 w-full group">
+                <input type="time" th:field="*{hora_elaboracion}" name="hora_elaboracion" id="hora_elaboracion"
+                       class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+                       placeholder=" " required/>
+                <label for="hora_elaboracion"
+                       class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Hora
+                    de elaboración</label>
+                <span th:if="${#fields.hasErrors('hora_elaboracion')}" th:errors="*{hora_elaboracion}"
+                      class="text-red-500 text-xs mt-1">Error en hora</span>
+            </div>
+        </div>
+
+        <!-- NOMBRES Y APELLIDOS, EDAD Y SEXO EN UNA MISMA FILA -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <!-- Nombres y Apellidos -->
+            <div class="relative z-0 w-full group">
+                <input type="text" th:field="*{nombres_apellidos}" name="nombres_apellidos" id="nombres_apellidos"
+                       class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+                       placeholder=" " required/>
+                <label for="nombres_apellidos"
+                       class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Nombres
+                    y Apellidos</label>
+                <span th:if="${#fields.hasErrors('nombres_apellidos')}" th:errors="*{nombres_apellidos}"
+                      class="text-red-500 text-xs mt-1">Error en nombres</span>
+            </div>
+
+            <!-- Edad -->
+            <div class="relative z-0 w-full group">
+                <input type="number" th:field="*{edad}" name="edad" id="edad" min="0" max="120"
+                       class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+                       placeholder=" " required/>
+                <label for="edad"
+                       class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Edad</label>
+                <span th:if="${#fields.hasErrors('edad')}" th:errors="*{edad}" class="text-red-500 text-xs mt-1">Error en edad</span>
+            </div>
+
+            <!-- Sexo -->
+            <div class="relative z-0 w-full group">
+                <select th:field="*{sexo}" name="sexo" id="sexo"
+                        class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+                        required>
+                    <option value="" selected disabled></option>
+                    <option value="Masculino">Masculino</option>
+                    <option value="Femenino">Femenino</option>
+                    <option value="Otro">Otro</option>
+                </select>
+                <label for="sexo"
+                       class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Sexo</label>
+                <span th:if="${#fields.hasErrors('sexo')}" th:errors="*{sexo}" class="text-red-500 text-xs mt-1">Error en sexo</span>
+            </div>
+        </div>
+
+        <!-- ESTADO CIVIL, OCUPACIÓN Y RAZA EN UNA MISMA FILA -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <!-- Estado civil -->
+            <div class="relative z-0 w-full group">
+                <select th:field="*{estado_civil}" name="estado_civil" id="estado_civil"
+                        class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+                        required>
+                    <option value="" selected disabled></option>
+                    <option value="Soltero/a">Soltero/a</option>
+                    <option value="Casado/a">Casado/a</option>
+                    <option value="Divorciado/a">Divorciado/a</option>
+                    <option value="Viudo/a">Viudo/a</option>
+                    <option value="Unión libre">Unión libre</option>
+                </select>
+                <label for="estado_civil"
+                       class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Estado
+                    civil</label>
+                <span th:if="${#fields.hasErrors('estado_civil')}" th:errors="*{estado_civil}"
+                      class="text-red-500 text-xs mt-1">Error en estado civil</span>
+            </div>
+
+            <!-- Ocupación -->
+            <div class="relative z-0 w-full group">
+                <input type="text" th:field="*{ocupacion}" name="ocupacion" id="ocupacion"
+                       class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+                       placeholder=" " required/>
+                <label for="ocupacion"
+                       class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Ocupación</label>
+                <span th:if="${#fields.hasErrors('ocupacion')}" th:errors="*{ocupacion}"
+                      class="text-red-500 text-xs mt-1">Error en ocupación</span>
+            </div>
+
+            <!-- Raza -->
+            <div class="relative z-0 w-full group">
+                <select th:field="*{raza}" name="raza" id="raza"
+                        class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+                        required>
+                    <option value="" selected disabled></option>
+                    <option value="Mestizo">Mestizo</option>
+                    <option value="Indígena">Indígena</option>
+                    <option value="Afrodescendiente">Afrodescendiente</option>
+                    <option value="Blanco">Blanco</option>
+                    <option value="Otro">Otro</option>
+                </select>
+                <label for="raza"
+                       class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Raza</label>
+                <span th:if="${#fields.hasErrors('raza')}" th:errors="*{raza}" class="text-red-500 text-xs mt-1">Error en raza</span>
+            </div>
+        </div>
+
+        <!-- LUGAR DE NACIMIENTO Y RESIDENCIA EN UNA MISMA FILA -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <!-- Lugar de nacimiento -->
+            <div class="relative z-0 w-full group">
+                <input type="text" th:field="*{lugar_nacimiento}" name="lugar_nacimiento" id="lugar_nacimiento"
+                       class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+                       placeholder=" " required/>
+                <label for="lugar_nacimiento"
+                       class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Lugar
+                    de nacimiento</label>
+                <span th:if="${#fields.hasErrors('lugar_nacimiento')}" th:errors="*{lugar_nacimiento}"
+                      class="text-red-500 text-xs mt-1">Error en lugar de nacimiento</span>
+            </div>
+
+            <!-- Residencia o dirección domicilio del paciente -->
+            <div class="relative z-0 w-full group">
+                <input type="text" th:field="*{residencia}" name="residencia" id="residencia"
+                       class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+                       placeholder=" " required/>
+                <label for="residencia"
+                       class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Residencia
+                    / Dirección domicilio</label>
+                <span th:if="${#fields.hasErrors('residencia')}" th:errors="*{residencia}"
+                      class="text-red-500 text-xs mt-1">Error en residencia</span>
+            </div>
+        </div>
+
+        <!-- CIUDAD, BARRIO Y TELÉFONO EN UNA MISMA FILA -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <!-- Ciudad -->
+            <div class="relative z-0 w-full group">
+                <input type="text" th:field="*{ciudad}" name="ciudad" id="ciudad"
+                       class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+                       placeholder=" " required/>
+                <label for="ciudad"
+                       class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Ciudad</label>
+                <span th:if="${#fields.hasErrors('ciudad')}" th:errors="*{ciudad}" class="text-red-500 text-xs mt-1">Error en ciudad</span>
+            </div>
+
+            <!-- Barrio -->
+            <div class="relative z-0 w-full group">
+                <input type="text" th:field="*{barrio}" name="barrio" id="barrio"
+                       class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+                       placeholder=" " required/>
+                <label for="barrio"
+                       class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Barrio</label>
+                <span th:if="${#fields.hasErrors('barrio')}" th:errors="*{barrio}" class="text-red-500 text-xs mt-1">Error en barrio</span>
+            </div>
+
+            <!-- Teléfono -->
+            <div class="relative z-0 w-full group">
+                <input type="tel" th:field="*{telefono}" name="telefono" id="telefono"
+                       class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+                       placeholder=" " required/>
+                <label for="telefono"
+                       class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Teléfono</label>
+                <span th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"
+                      class="text-red-500 text-xs mt-1">Error en teléfono</span>
+            </div>
+        </div>
+
+        <!-- MOTIVO DE CONSULTA (TEXTAREA) EN UNA FILA -->
+        <div class="relative z-0 w-full mb-6 group">
+            <textarea th:field="*{motivo_consulta}" name="motivo_consulta" id="motivo_consulta" rows="3"
+                      class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+                      placeholder=" " required></textarea>
+            <label for="motivo_consulta"
+                   class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Motivo
+                de consulta</label>
+            <span th:if="${#fields.hasErrors('motivo_consulta')}" th:errors="*{motivo_consulta}"
+                  class="text-red-500 text-xs mt-1">Error en motivo de consulta</span>
+        </div>
+
+        <!-- ANTECEDENTES (TEXTAREA) EN UNA FILA -->
+        <div class="relative z-0 w-full mb-8 group">
+            <textarea th:field="*{antecedentes}" name="antecedentes" id="antecedentes" rows="4"
+                      class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+                      placeholder=" " required></textarea>
+            <label for="antecedentes"
+                   class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Antecedentes
+                (médicos, familiares, quirúrgicos, etc.)</label>
+            <span th:if="${#fields.hasErrors('antecedentes')}" th:errors="*{antecedentes}"
+                  class="text-red-500 text-xs mt-1">Error en antecedentes</span>
+        </div>
+
+        <!-- BOTÓN CENTRADO -->
+        <div class="text-center">
+            <button type="submit"
+                    class="text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:ring-green-300 font-medium rounded-lg text-sm px-8 py-3 focus:outline-none">
+                Registrar Historial Clínico
+            </button>
+        </div>
+    </form>
+</div>
+
+<!--FOOTER-->
+
+<footer class="bg-neutral-primary-soft rounded-base shadow-xs border border-default m-4">
+    <div class="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between">
+      <span class="text-sm text-body sm:text-center">© 2025 <a th:href="@{https://elibro.net/es/lc/itsqmet/inicio}"
+                                                               class="hover:underline">Hospital Online™</a>. All Rights Reserved.
+    </span>
+        <ul class="flex flex-wrap items-center mt-3 text-sm font-medium text-body sm:mt-0">
+            <li>
+                <a th:href="@{/inicio}" class="hover:underline me-4 md:me-6">Inicio</a>
+            </li>
+            <li>
+                <a th:href="@{/historialClinico/registroClinica}" class="hover:underline me-4 md:me-6">Registro</a>
+            </li>
+            <li>
+                <a th:href="@{/historialClinico}" class="hover:underline me-4 md:me-6">Historia clínica</a>
+            </li>
+            <li>
+                <a href="#" class="hover:underline">Iniciar Sesión</a>
+            </li>
+        </ul>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio</title>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+
+</head>
+<body>
+
+<!--NAVBAR-->
+
+<nav class="bg-neutral-primary w-full border-b border-default">
+    <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+        <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
+            <img th:src="@{/images/hospital-logo.png}" class="h-7" alt="Libro Logo"/>
+            <span class="self-center text-xl text-heading font-semibold whitespace-nowrap">Hospital Online</span>
+        </a>
+        <button data-collapse-toggle="navbar-default" type="button"
+                class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary"
+                aria-controls="navbar-default" aria-expanded="false">
+            <span class="sr-only">Open main menu</span>
+            <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                 fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"/>
+            </svg>
+        </button>
+        <div class="hidden w-full md:block md:w-auto" id="navbar-default">
+            <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-default rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary">
+                <li>
+                    <a th:href="@{/inicio}"
+                       class="block py-2 px-3 text-heading bg-brand rounded md:bg-transparent md:text-fg-brand md:p-0"
+                       aria-current="page">Inicio</a>
+                </li>
+                <li>
+                    <a href="#"
+                       class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Sobre
+                        nosotros</a>
+                </li>
+                <li>
+                    <a th:href="@{/historialClinico/registroClinica}"
+                       class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Registro</a>
+                </li>
+                <li>
+                    <a th:href="@{/historialClinico}"
+                       class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Historia
+                        clínica</a>
+                </li>
+                <li>
+                    <a href="#"
+                       class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Iniciar
+                        Sesión</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!--CARRUSEL-->
+
+<div id="default-carousel" class="relative w-full" data-carousel="slide">
+    <!-- Carousel wrapper -->
+    <div class="relative h-56 overflow-hidden rounded-base md:h-96">
+        <!-- Item 1 -->
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+            <img th:src="@{https://i.postimg.cc/JngXqHZF/hospital1.jpg}"
+                 class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+        </div>
+        <!-- Item 2 -->
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+            <img th:src="@{https://i.postimg.cc/Cdpqyyvb/hospital2.jpg}"
+                 class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+        </div>
+        <!-- Item 3 -->
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+            <img th:src="@{https://i.postimg.cc/CMz9JRWC/hospital3.jpg}"
+                 class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+        </div>
+        <!-- Item 4 -->
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+            <img th:src="@{https://i.postimg.cc/J7vvF1LF/hospital4.jpg}"
+                 class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+        </div>
+        <!-- Item 5 -->
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+            <img th:src="@{https://i.postimg.cc/YqFZKJ2g/hospital5.jpg}"
+                 class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+        </div>
+    </div>
+    <!-- Slider indicators -->
+    <div class="absolute z-30 flex -translate-x-1/2 bottom-5 left-1/2 space-x-3 rtl:space-x-reverse">
+        <button type="button" class="w-3 h-3 rounded-base" aria-current="true" aria-label="Slide 1"
+                data-carousel-slide-to="0"></button>
+        <button type="button" class="w-3 h-3 rounded-base" aria-current="false" aria-label="Slide 2"
+                data-carousel-slide-to="1"></button>
+        <button type="button" class="w-3 h-3 rounded-base" aria-current="false" aria-label="Slide 3"
+                data-carousel-slide-to="2"></button>
+        <button type="button" class="w-3 h-3 rounded-base" aria-current="false" aria-label="Slide 4"
+                data-carousel-slide-to="3"></button>
+        <button type="button" class="w-3 h-3 rounded-base" aria-current="false" aria-label="Slide 5"
+                data-carousel-slide-to="4"></button>
+    </div>
+    <!-- Slider controls -->
+    <button type="button"
+            class="absolute top-0 start-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none"
+            data-carousel-prev>
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-base bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
+            <svg class="w-5 h-5 text-white rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                 width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor"
+                                                                              stroke-linecap="round"
+                                                                              stroke-linejoin="round" stroke-width="2"
+                                                                              d="m15 19-7-7 7-7"/></svg>
+            <span class="sr-only">Previous</span>
+        </span>
+    </button>
+    <button type="button"
+            class="absolute top-0 end-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none"
+            data-carousel-next>
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-base bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
+            <svg class="w-5 h-5 text-white rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                 width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor"
+                                                                              stroke-linecap="round"
+                                                                              stroke-linejoin="round" stroke-width="2"
+                                                                              d="m9 5 7 7-7 7"/></svg>
+            <span class="sr-only">Next</span>
+        </span>
+    </button>
+</div>
+
+<!--TARJETA-->
+<div class="flex justify-center p-6 gap-6">
+    <!-- TARJETA 1: SERVICIO INICIO -->
+    <div class="bg-neutral-primary-soft block max-w-sm p-6 border border-default rounded-base shadow-xs mx-10">
+        <a href="#">
+            <img class="rounded-base" th:src="@{https://i.postimg.cc/zfYJYC1f/tarjeta1.png}"
+                 alt="Portal de inicio de la clínica online"/>
+        </a>
+        <a href="#">
+            <h5 class="mt-6 mb-2 text-2xl font-semibold tracking-tight text-heading">Portal de Inicio Personalizado</h5>
+        </a>
+        <p class="mb-6 text-body">Accede a tu dashboard médico personal con resumen de citas, recordatorios de
+            medicamentos, mensajes del equipo médico y acceso rápido a todos los servicios de salud digital
+            disponibles.</p>
+        <a th:href="@{/inicio}"
+           class="inline-flex items-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+            Acceder al portal
+            <svg class="w-4 h-4 ms-1.5 rtl:rotate-180 -me-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                 width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M19 12H5m14 0-4 4m4-4-4-4"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- TARJETA 2: SERVICIO REGISTRO -->
+    <div class="bg-neutral-primary-soft block max-w-sm p-6 border border-default rounded-base shadow-xs mx-10">
+        <a href="#">
+            <img class="rounded-base" th:src="@{https://i.postimg.cc/25dCk1zv/tarjeta2.png}"
+                 alt="Formulario de registro médico"/>
+        </a>
+        <a href="#">
+            <h5 class="mt-6 mb-2 text-2xl font-semibold tracking-tight text-heading">Registro de Historial Clínico</h5>
+        </a>
+        <p class="mb-6 text-body">Completa tu formulario médico inicial con información sobre alergias, medicamentos
+            actuales, antecedentes familiares y condiciones preexistentes para una atención personalizada y segura.</p>
+        <a th:href="@{/historialClinico/registroClinica}"
+           class="inline-flex items-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+            Completar formulario
+            <svg class="w-4 h-4 ms-1.5 rtl:rotate-180 -me-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                 width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M19 12H5m14 0-4 4m4-4-4-4"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- TARJETA 3: SERVICIO HISTORIAL CLÍNICO -->
+    <div class="bg-neutral-primary-soft block max-w-sm p-6 border border-default rounded-base shadow-xs mx-10">
+        <a href="#">
+            <img class="rounded-base" th:src="@{https://i.postimg.cc/KzZxRmjS/tarjeta3.png}"
+                 alt="Visualización de historial médico"/>
+        </a>
+        <a href="#">
+            <h5 class="mt-6 mb-2 text-2xl font-semibold tracking-tight text-heading">Historial Clínico Digital</h5>
+        </a>
+        <p class="mb-6 text-body">Consulta tu historial médico completo: diagnósticos anteriores, recetas, resultados de
+            laboratorio, notas de consultas y seguimiento de tratamientos. Todo organizado cronológicamente para fácil
+            referencia.</p>
+        <a th:href="@{/historialClinico}"
+           class="inline-flex items-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+            Ver mi historial
+            <svg class="w-4 h-4 ms-1.5 rtl:rotate-180 -me-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                 width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M19 12H5m14 0-4 4m4-4-4-4"/>
+            </svg>
+        </a>
+    </div>
+</div>
+
+<!--FOOTER-->
+
+<footer class="bg-neutral-primary-soft rounded-base shadow-xs border border-default m-4">
+    <div class="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between">
+      <span class="text-sm text-body sm:text-center">© 2025 <a th:href="@{https://elibro.net/es/lc/itsqmet/inicio}"
+                                                               class="hover:underline">Hospital Online™</a>. All Rights Reserved.
+    </span>
+        <ul class="flex flex-wrap items-center mt-3 text-sm font-medium text-body sm:mt-0">
+            <li>
+                <a th:href="@{/inicio}" class="hover:underline me-4 md:me-6">Inicio</a>
+            </li>
+            <li>
+                <a th:href="@{/historialClinico/registroClinica}" class="hover:underline me-4 md:me-6">Registro</a>
+            </li>
+            <li>
+                <a th:href="@{/historialClinico}" class="hover:underline me-4 md:me-6">Historia clínica</a>
+            </li>
+            <li>
+                <a href="#" class="hover:underline">Iniciar Sesión</a>
+            </li>
+        </ul>
+    </div>
+</footer>
+
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio</title>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+
+</head>
+<body>
+
+<!--NAVBAR-->
+
+<nav class="bg-neutral-primary w-full border-b border-default">
+    <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+        <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
+            <img th:src="@{/images/hospital-logo.png}" class="h-7" alt="Libro Logo"/>
+            <span class="self-center text-xl text-heading font-semibold whitespace-nowrap">Hospital Online</span>
+        </a>
+        <button data-collapse-toggle="navbar-default" type="button"
+                class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary"
+                aria-controls="navbar-default" aria-expanded="false">
+            <span class="sr-only">Open main menu</span>
+            <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                 fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"/>
+            </svg>
+        </button>
+        <div class="hidden w-full md:block md:w-auto" id="navbar-default">
+            <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-default rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary">
+                <li>
+                    <a th:href="@{/inicio}"
+                       class="block py-2 px-3 text-heading bg-brand rounded md:bg-transparent md:text-fg-brand md:p-0"
+                       aria-current="page">Inicio</a>
+                </li>
+                <li>
+                    <a href="#"
+                       class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Sobre
+                        nosotros</a>
+                </li>
+                <li>
+                    <a th:href="@{/historialClinico/registroClinica}"
+                       class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Registro</a>
+                </li>
+                <li>
+                    <a th:href="@{/historialClinico}"
+                       class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Historia
+                        clínica</a>
+                </li>
+                <li>
+                    <a href="#"
+                       class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Iniciar
+                        Sesión</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- TABLA COMPLETA DE HISTORIALES CLÍNICOS -->
+<div class="p-5">
+    <h2 class="text-2xl font-bold mb-4">Historial Clínico Registrado</h2>
+
+    <div class="mb-6 p-4 bg-blue-50 rounded-lg">
+        <h3 class="text-lg font-semibold text-blue-800 mb-2">Información del Paciente</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <p><strong>Paciente:</strong> <span th:text="*{historialClinico.nombres_apellidos}"></span></p>
+            <p><strong>Edad:</strong> <span th:text="*{historialClinico.edad}"></span> años</p>
+            <p><strong>Sexo:</strong> <span th:text="*{historialClinico.sexo}"></span></p>
+            <p><strong>Fecha:</strong> <span th:text="*{historialClinico.fecha_elaboracion}"></span></p>
+            <p><strong>Hora:</strong> <span th:text="*{historialClinico.hora_elaboracion}"></span></p>
+            <p><strong>Teléfono:</strong> <span th:text="*{historialClinico.telefono}"></span></p>
+        </div>
+    </div>
+
+    <div class="relative overflow-x-auto shadow-md sm:rounded-lg mb-6">
+        <table class="w-full text-sm text-left text-gray-500">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+            <tr>
+                <th scope="col" class="px-6 py-3">Campo</th>
+                <th scope="col" class="px-6 py-3">Información</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr class="bg-white border-b hover:bg-gray-50">
+                <td class="px-6 py-4 font-medium text-gray-900">Estado Civil</td>
+                <td class="px-6 py-4" th:text="*{historialClinico.estado_civil}"></td>
+            </tr>
+            <tr class="bg-white border-b hover:bg-gray-50">
+                <td class="px-6 py-4 font-medium text-gray-900">Ocupación</td>
+                <td class="px-6 py-4" th:text="*{historialClinico.ocupacion}"></td>
+            </tr>
+            <tr class="bg-white border-b hover:bg-gray-50">
+                <td class="px-6 py-4 font-medium text-gray-900">Raza</td>
+                <td class="px-6 py-4" th:text="*{historialClinico.raza}"></td>
+            </tr>
+            <tr class="bg-white border-b hover:bg-gray-50">
+                <td class="px-6 py-4 font-medium text-gray-900">Lugar de Nacimiento</td>
+                <td class="px-6 py-4" th:text="*{historialClinico.lugar_nacimiento}"></td>
+            </tr>
+            <tr class="bg-white border-b hover:bg-gray-50">
+                <td class="px-6 py-4 font-medium text-gray-900">Residencia</td>
+                <td class="px-6 py-4" th:text="*{historialClinico.residencia}"></td>
+            </tr>
+            <tr class="bg-white border-b hover:bg-gray-50">
+                <td class="px-6 py-4 font-medium text-gray-900">Ciudad - Barrio</td>
+                <td class="px-6 py-4" th:text="*{historialClinico.ciudad + ' - ' + historialClinico.barrio}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-6 bg-gray-50 rounded-lg">
+            <h3 class="text-lg font-semibold mb-3">Motivo de Consulta</h3>
+            <p class="p-3 bg-white border rounded min-h-[100px]" th:text="*{historialClinico.motivo_consulta}"></p>
+        </div>
+        <div class="p-6 bg-gray-50 rounded-lg">
+            <h3 class="text-lg font-semibold mb-3">Antecedentes</h3>
+            <p class="p-3 bg-white border rounded min-h-[100px]" th:text="*{historialClinico.antecedentes}"></p>
+        </div>
+    </div>
+</div>
+
+<!--FOOTER-->
+
+<footer class="bg-neutral-primary-soft rounded-base shadow-xs border border-default m-4">
+    <div class="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between">
+      <span class="text-sm text-body sm:text-center">© 2025 <a th:href="@{https://elibro.net/es/lc/itsqmet/inicio}"
+                                                               class="hover:underline">Hospital Online™</a>. All Rights Reserved.
+    </span>
+        <ul class="flex flex-wrap items-center mt-3 text-sm font-medium text-body sm:mt-0">
+            <li>
+                <a th:href="@{/inicio}" class="hover:underline me-4 md:me-6">Inicio</a>
+            </li>
+            <li>
+                <a th:href="@{/historialClinico/registroClinica}" class="hover:underline me-4 md:me-6">Registro</a>
+            </li>
+            <li>
+                <a th:href="@{/historialClinico}" class="hover:underline me-4 md:me-6">Historia clínica</a>
+            </li>
+            <li>
+                <a href="#" class="hover:underline">Iniciar Sesión</a>
+            </li>
+        </ul>
+    </div>
+</footer>
+
+
+</body>
+</html>
